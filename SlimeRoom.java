@@ -11,8 +11,12 @@ public class SlimeRoom {
     }
 
     public int enter(player p){
+        System.out.println();
         System.out.println("--- Room 3: The Slime Room ---");
         System.out.println(introText);
+        System.out.println("The room is cool. Slimes don't do well with heat.");  // torch works
+        System.out.println("Decaying bodies with guard uniforms lie on the far side of the room.");  // guard uniform doesn't work
+        System.out.println("Sturdy beams line the ceiling all the way to the other side.");  // grappling hook works
         System.out.println();
         return processChoice(p);
         
@@ -28,7 +32,7 @@ public class SlimeRoom {
         } else if (p.isBow){
             weapon = "Bow and Arrows";
         } else{
-            weapon = "You have not made a weapon selection yet.";
+            weapon = "You have not made a weapon item selection yet.";
         }
         return weapon;
     }
@@ -42,7 +46,7 @@ public class SlimeRoom {
         } else if (p.isBand){
             supply = "Bandages";
         } else{
-            supply = "You have not made a supply selection yet.";
+            supply = "You have not made a supply item selection yet.";
         }
         return supply;
     }
@@ -56,7 +60,7 @@ public class SlimeRoom {
         } else if (p.isTorch){
             storage = "Torch";
         } else{
-            storage = "You have not made a weapon selection yet.";
+            storage = "You have not made a storage item selection yet.";
         }
         return storage;
     }
@@ -102,15 +106,19 @@ public class SlimeRoom {
         boolean failTool = p.isBow || p.isGaurd || p.isBand;
 
         if(p.isTorch){
+            System.out.println();
             System.out.println("You fire the torches into the slimes. They hiss and slither away. You're safe!");
             p.health = 2;
         } else if(p.isShield){
+            System.out.println();
             System.out.println("You shield yourself and bash through the slimes. You make it to the other side of the room fully entact and fully healthy!");
             p.health = 2;
         } else if (failTool){
+            System.out.println();
             System.out.println("The equipment you've choosen leads to your demise. The slimes get you and you die!");
             p.health = 0;
         } else {
+            System.out.println();
             System.out.println("Lacking the proper equipment, you fight bare-handed. You're able to make it through but not before being serverly injured.");
             p.health = 1;
         }
@@ -118,12 +126,15 @@ public class SlimeRoom {
 
     private void sneakPastSlimes(player p){
         if(p.isHook){
+            System.out.println();
             System.out.println("You fire the grappling hook and swing silently over the slimes. You're safe!");
             p.health = 2;
         } else if(p.isGaurd){
+            System.out.println();
             System.out.println("The slimes are drawn to the guard uniform you are wearing. They surround you and before you know it you are dead.");
             p.health = 0;
         } else {
+            System.out.println();
             System.out.println("You creep past the slimes but accidently brush into one. You book it past them but not before they are able to do some damage. You sustain injuries");
             p.health = 1;
         }

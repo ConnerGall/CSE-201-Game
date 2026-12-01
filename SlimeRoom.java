@@ -115,8 +115,16 @@ public class SlimeRoom {
             p.health = 2;
         } else if (failTool){
             System.out.println();
+            if(p.isBow){
+                System.out.println("The Bow and Arrows go right through the slimes causing no damage. You are dead");
+            } else if(p.isGaurd){
+                System.out.println("The slimes spot your Guard Uniform immediately. You are dead.");
+            } else if(p.isBand){
+                System.out.println("Attack with Bandages and no true offensive tool? Better luck next time.");
+            } else {
             System.out.println("The equipment you've choosen leads to your demise. The slimes get you and you die!");
             p.health = 0;
+            }
         } else {
             System.out.println();
             System.out.println("Lacking the proper equipment, you fight bare-handed. You're able to make it through but not before being serverly injured.");

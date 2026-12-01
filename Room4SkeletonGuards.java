@@ -31,7 +31,7 @@ public class Room4SkeletonGuards {
         }
 
         // Menu has 3 options with the uniform and 2 without, so readChoice gets 3 or 2.
-        // Without the uniform, sneak is listed as 2, so change it to 3 to match the code below.
+        // Without the uniform, sneak is listed as 2
         int choice = readChoice(p.isGaurd ? 3 : 2);
         if (!p.isGaurd && choice == 2) choice = 3;
 
